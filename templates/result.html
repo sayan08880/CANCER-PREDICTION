@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="loader" id="loader"></div>
+
+    <div class="result-container" id="result" style="display: none;">
+        {% if error %}
+            <h2 style="color: #dc2626;">Error</h2>
+            <p>{{ error }}</p>
+        {% elif has_cancer %}
+            <h2 style="color: #dc2626;">CANCER DETECTED</h2>
+            <img src="{{ url_for('static', filename='images/d.jpg') }}" alt="Cancer Detected" width="300">
+            <p style="margin-top: 10px; color: #4b5563; font-size: 0.95rem;">
+                Inputs: radius={{ radius_mean }}, texture={{ texture_mean }}, perimeter={{ perimeter_mean }}
+            </p>
+        {% else %}
+            <h2 style="color: #16a34a;">NO CANCER</h2>
+            <img src="{{ url_for('static', filename='images/h.jpg') }}" alt="No Cancer" width="300">
+            <p style="margin-top: 10px; color: #4b5563; font-size: 0.95rem;">
+                Inputs: radius={{ radius_mean }}, texture={{ texture_mean }}, perimeter={{ perimeter_mean }}
+            </p>
+        {% endif %}
+        <a href="{{ url_for('index') }}">GO BACK</a>
+    </div>
+
+    <script>
+        setTimeout(function () {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+        }, 1200);
+    </script>
+</body>
+</html>
