@@ -14,17 +14,17 @@
         <form method="post" action="{{ url_for('predict') }}">
             <div class="field">
                 <label for="radius_mean">Radius Mean</label>
-                <input type="number" step="0.01" id="radius_mean" name="radius_mean" required placeholder="e.g. 17.99">
+                <input type="number" step="0.01" id="radius_mean" name="radius_mean" required placeholder="Enter">
             </div>
 
             <div class="field">
                 <label for="texture_mean">Texture Mean</label>
-                <input type="number" step="0.01" id="texture_mean" name="texture_mean" required placeholder="e.g. 10.38">
+                <input type="number" step="0.01" id="texture_mean" name="texture_mean" required placeholder="Enter">
             </div>
 
             <div class="field">
                 <label for="perimeter_mean">Perimeter Mean</label>
-                <input type="number" step="0.01" id="perimeter_mean" name="perimeter_mean" required placeholder="e.g. 122.8">
+                <input type="number" step="0.01" id="perimeter_mean" name="perimeter_mean" required placeholder="Enter">
             </div>
 
             <button type="submit">Predict</button>
