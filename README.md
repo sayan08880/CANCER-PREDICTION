@@ -82,21 +82,6 @@ gunicorn app:app --bind 0.0.0.0:5000
 
 ---
 
-## Deploy to Render (from GitHub)
-
-1. Push this folder to a GitHub repository.
-2. Go to [Render](https://render.com) → **New** → **Web Service**.
-3. Connect the repository.
-4. Settings:
-   - **Runtime:** Python
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `gunicorn app:app --bind 0.0.0.0:$PORT`
-5. Deploy. Render will set the `PORT` environment variable automatically.
-
-No extra environment variables are required for the basic app.
-
----
-
 ## Example Inputs
 
 | radius_mean | texture_mean | perimeter_mean | Typical result |
